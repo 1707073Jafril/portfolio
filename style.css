@@ -1,0 +1,346 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0c0c0c;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #00ff00;
+    --text-secondary: #33ff33;
+    --text-white: #e0e0e0;
+    --text-gray: #888888;
+    --accent: #00ff00;
+    --error: #ff5555;
+    --link: #5fd7ff;
+    --header-bg: #1e1e1e;
+}
+
+body {
+    font-family: 'Fira Code', 'Courier New', monospace;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.terminal-container {
+    width: 100%;
+    max-width: 1200px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 255, 0, 0.1);
+    overflow: hidden;
+    border: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.terminal-header {
+    background: var(--header-bg);
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.terminal-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.btn-close {
+    background: #ff5f56;
+}
+
+.btn-minimize {
+    background: #ffbd2e;
+}
+
+.btn-maximize {
+    background: #27c93f;
+}
+
+.terminal-title {
+    color: var(--text-gray);
+    font-size: 14px;
+    flex: 1;
+    text-align: center;
+}
+
+.terminal-body {
+    padding: 20px;
+    min-height: 500px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: var(--bg-primary);
+}
+
+.terminal-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+    background: var(--text-primary);
+    border-radius: 5px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+.ascii-art {
+    color: var(--text-primary);
+    font-size: 10px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.welcome-text {
+    color: var(--text-white);
+    margin-bottom: 20px;
+}
+
+.welcome-text p {
+    margin: 5px 0;
+}
+
+.highlight {
+    color: var(--text-primary);
+    font-weight: 700;
+    background: rgba(0, 255, 0, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.output {
+    margin-bottom: 10px;
+}
+
+.command-line {
+    margin: 10px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.prompt {
+    color: var(--text-primary);
+    font-weight: 700;
+    user-select: none;
+}
+
+.command-text {
+    color: var(--text-white);
+}
+
+.result {
+    margin: 10px 0 20px 0;
+    padding-left: 0;
+    color: var(--text-white);
+}
+
+.result h2 {
+    color: var(--text-primary);
+    font-size: 18px;
+    margin: 15px 0 10px 0;
+    border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+    padding-bottom: 5px;
+}
+
+.result h3 {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin: 12px 0 8px 0;
+}
+
+.result p {
+    margin: 8px 0;
+    line-height: 1.8;
+}
+
+.result ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.result ul li {
+    margin: 5px 0;
+    position: relative;
+    padding-left: 15px;
+}
+
+.result ul li:before {
+    content: "▸";
+    color: var(--text-primary);
+    position: absolute;
+    left: 0;
+}
+
+.result a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--link);
+    transition: all 0.3s ease;
+}
+
+.result a:hover {
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--text-primary);
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.error {
+    color: var(--error);
+    margin: 10px 0;
+}
+
+.input-line {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.command-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-white);
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 14px;
+    caret-color: var(--text-primary);
+}
+
+.command-input::selection {
+    background: rgba(0, 255, 0, 0.3);
+}
+
+/* Blinking cursor effect */
+@keyframes blink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
+    }
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--text-primary);
+    animation: blink 1s infinite;
+    margin-left: 2px;
+}
+
+/* Section styling */
+.section {
+    margin: 15px 0;
+}
+
+.job, .project-item, .paper {
+    margin: 15px 0;
+    padding: 10px;
+    border-left: 2px solid var(--text-primary);
+    padding-left: 15px;
+    background: rgba(0, 255, 0, 0.02);
+}
+
+.job-title, .project-title {
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.company, .tech-stack {
+    color: var(--text-gray);
+    font-style: italic;
+}
+
+.date {
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.skill-category {
+    background: rgba(0, 255, 0, 0.05);
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.skill-category h4 {
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.skill-category p {
+    color: var(--text-white);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .terminal-container {
+        border-radius: 0;
+    }
+    
+    .terminal-body {
+        padding: 15px;
+        max-height: 80vh;
+    }
+    
+    .ascii-art {
+        font-size: 6px;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Loading animation */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+.typing-effect {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 2s steps(40, end);
+}
